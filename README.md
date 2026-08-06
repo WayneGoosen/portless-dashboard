@@ -76,7 +76,6 @@ anything. See the [install guide](https://waynegoosen.github.io/portless-dashboa
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Setup, how the tests are arranged, what's out of scope |
 | [CHANGELOG.md](CHANGELOG.md) | What has changed |
 | [Engineering notes](docs/engineering-notes.md) | Non-obvious lessons — self-probing, launchd, the Next 16 upgrade |
-| [agent-browser vs Playwright](docs/agent-browser-vs-playwright.md) | When to use which browser tool |
 
 ## Licence
 

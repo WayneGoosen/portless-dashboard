@@ -30,6 +30,11 @@ jobs:
       - name: Type check
         run: npm run type-check
 
+      # Catches links in README and the root files, which are outside the
+      # mkdocs build and so not covered by `mkdocs build --strict`.
+      - name: Check markdown links
+        run: npm run check:links
+
       - name: Unit tests
         run: npm test
 

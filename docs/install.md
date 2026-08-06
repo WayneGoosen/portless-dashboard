@@ -63,7 +63,9 @@ Only needed for the `next-dev-loop` skill's browser half:
 npm run setup:browser    # one-time ~178 MB Chrome for Testing download
 ```
 
-See [agent-browser vs Playwright](agent-browser-vs-playwright.md) for when each is the right tool.
+This is separate from Playwright, which the test suite uses. `agent-browser` drives Chrome via the
+accessibility tree for ad-hoc runtime checks during development; Playwright owns the durable E2E
+tests in `tests/e2e/`.
 
 ## Configuration
 

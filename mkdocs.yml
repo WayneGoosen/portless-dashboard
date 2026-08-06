@@ -70,8 +70,6 @@ nav:
   - Install: install.md
   - How it works: how-it-works.md
   - Security: security.md
-  - Notes:
-      - Engineering notes: engineering-notes.md
-      - agent-browser vs Playwright: agent-browser-vs-playwright.md
+  - Engineering notes: engineering-notes.md
   - Contributing: contributing.md
   - Changelog: changelog.md
