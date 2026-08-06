@@ -11,6 +11,12 @@ A live dashboard for every URL configured with [portless](https://portless.sh).
 health, response latency, page titles, favicons, framework detection and process uptime —
 updating the moment a route appears or disappears.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dashboard-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/dashboard-light.png">
+  <img alt="Six portless routes as a card grid — status dots, response latency, framework badges, and the dashboard's own route marked 'this app'" src="docs/assets/dashboard-light.png">
+</picture>
+
 📖 **[Documentation](https://waynegoosen.github.io/portless-dashboard/)**
 
 ## Quick start

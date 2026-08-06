@@ -13,6 +13,8 @@ export default defineConfig([
   globalIgnores([
     // Defaults of eslint-config-next, which must be restated when overriding.
     '.next/**',
+    // The E2E suite's separate build output.
+    '.next-e2e/**',
     'out/**',
     'build/**',
     'next-env.d.ts',

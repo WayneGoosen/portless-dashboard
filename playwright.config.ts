@@ -39,6 +39,9 @@ export default defineConfig({
     env: {
       PORT: String(PORT),
       HOSTNAME: '127.0.0.1',
+      // Build somewhere else entirely, so running the suite never clobbers the
+      // `.next` a locally installed background service is serving from.
+      NEXT_DIST_DIR: '.next-e2e',
       // Point the dashboard at fixture state, and at a CLI stub so the
       // mutation tests never invoke the developer's real portless install.
       PORTLESS_DIR: FIXTURE_DIR,

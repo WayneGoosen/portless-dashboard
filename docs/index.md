@@ -13,6 +13,9 @@ https://finance-app.localhost  ->  localhost:4727  (pid 49385)
 
 That is what portless gives you. This turns it into something you can glance at.
 
+![portless dashboard, light theme](assets/dashboard-light.png#only-light)
+![portless dashboard, dark theme](assets/dashboard-dark.png#only-dark)
+
 ## Quick start
 
 Requires **Node 24** and [portless](https://portless.sh).

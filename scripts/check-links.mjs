@@ -13,8 +13,15 @@ import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 
+// Tracked files, plus untracked ones git would pick up on the next commit.
+// Ignored files are excluded, so a link into build output still fails. In CI the
+// working tree is the committed tree, making this exactly what the repo ships.
 const tracked = new Set(
-  execFileSync('git', ['ls-files'], { encoding: 'utf8' }).split('\n').filter(Boolean),
+  execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], {
+    encoding: 'utf8',
+  })
+    .split('\n')
+    .filter(Boolean),
 )
 
 const markdown = [...tracked].filter(
@@ -45,7 +52,7 @@ for (const file of markdown) {
 
 if (broken > 0) {
   console.error(`\n${broken} broken link${broken === 1 ? '' : 's'} (of ${checked} checked).`)
-  console.error('Targets must be committed — a file present only in your working tree still fails CI.')
+  console.error('Targets must exist and not be gitignored, or CI will not see them.')
   process.exit(1)
 }
 
