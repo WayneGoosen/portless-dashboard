@@ -52,7 +52,7 @@
     "portless": "^0.13.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "tailwind-merge": "^2.5.4"
+    "tailwind-merge": "^3.6.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.0",
