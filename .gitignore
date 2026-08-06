@@ -1,0 +1,31 @@
+node_modules/
+.next/
+out/
+build/
+dist/
+
+# Service state (port/alias chosen at install time)
+.portless-dashboard/
+
+# Test artifacts
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+.playwright-mcp/
+coverage/
+
+# Claude Code: share .claude/skills and .mcp.json, keep personal overrides local
+.claude/settings.local.json
+
+# Env
+.env*.local
+
+# OS
+.DS_Store
+*.pem
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# MkDocs build output
+site/

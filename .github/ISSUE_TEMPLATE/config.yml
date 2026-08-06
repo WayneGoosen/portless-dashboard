@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/WayneGoosen/portless-dashboard/security/advisories/new
+    about: Report privately. Please do not open a public issue.
+  - name: portless itself
+    url: https://github.com/vercel-labs/portless/issues
+    about: For bugs in the portless CLI or proxy, rather than this dashboard.

@@ -1,0 +1,76 @@
+name: Bug report
+description: Something in the dashboard behaves incorrectly
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please **do not** use this form for security issues —
+        see [SECURITY.md](https://github.com/WayneGoosen/portless-dashboard/blob/main/SECURITY.md)
+        for private reporting.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start a dev server with `portless` in project X
+        2. Open https://dashboard.localhost
+        3. The card shows …
+    validations:
+      required: true
+
+  - type: textarea
+    id: routes
+    attributes:
+      label: portless state
+      description: >
+        Output of `portless list`, and `~/.portless/routes.json` if relevant.
+        Redact anything you consider sensitive — hostnames can reveal project names.
+      render: shell
+
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Output of `node -v`, `portless --version`, and the dashboard's Next.js version.
+      placeholder: node v24.19.0 / portless 0.13.0 / next 16.3.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [macOS, Linux, Windows, Other]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: how-run
+    attributes:
+      label: How are you running it?
+      options:
+        - Background service (npm run service:install)
+        - Foreground via portless
+        - npm run dev
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: >
+        Browser console, and the service log if applicable
+        (`npm run service:logs`, or `~/Library/Logs/portless-dashboard.log` on macOS).
+      render: shell

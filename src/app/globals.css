@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+
+/*
+ * Dark-first. The `.light` class on <html> flips the raw variables, and the
+ * `@theme inline` block below re-exports them so Tailwind utilities emit
+ * `var(--…)` rather than baking in a static colour.
+ */
+:root {
+  --canvas: oklch(0.145 0 0);
+  --surface: oklch(0.19 0 0);
+  --surface-hover: oklch(0.225 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --border-strong: oklch(1 0 0 / 20%);
+  --fg: oklch(0.985 0 0);
+  --fg-muted: oklch(0.66 0 0);
+  --fg-subtle: oklch(0.48 0 0);
+  --accent: oklch(0.72 0.16 250);
+
+  --up: oklch(0.75 0.18 152);
+  --starting: oklch(0.8 0.15 85);
+  --down: oklch(0.65 0.2 25);
+  --idle: oklch(0.6 0.02 260);
+}
+
+html.light {
+  /* The canvas sits a shade below pure white so cards read as raised surfaces
+     rather than dissolving into the background. */
+  --canvas: oklch(0.965 0 0);
+  --surface: oklch(1 0 0);
+  --surface-hover: oklch(0.985 0 0);
+  --border: oklch(0 0 0 / 12%);
+  --border-strong: oklch(0 0 0 / 26%);
+  --fg: oklch(0.18 0 0);
+  --fg-muted: oklch(0.48 0 0);
+  --fg-subtle: oklch(0.62 0 0);
+  --accent: oklch(0.55 0.18 250);
+
+  --up: oklch(0.58 0.16 152);
+  --starting: oklch(0.62 0.15 75);
+  --down: oklch(0.57 0.21 25);
+  --idle: oklch(0.55 0.02 260);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+
+  --color-status-up: var(--up);
+  --color-status-starting: var(--starting);
+  --color-status-down: var(--down);
+  --color-status-idle: var(--idle);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  color-scheme: dark;
+  background-color: var(--canvas);
+}
+
+html.light {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in oklch, var(--accent) 35%, transparent);
+}
+
+@keyframes portless-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+.animate-status-pulse {
+  animation: portless-pulse 2s ease-in-out infinite;
+}
+
+@keyframes portless-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+.animate-sweep {
+  animation: portless-sweep 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-status-pulse,
+  .animate-sweep {
+    animation: none;
+  }
+}

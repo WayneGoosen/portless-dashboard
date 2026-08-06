@@ -1,0 +1,34 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # Next.js and React move together; separate PRs would not build.
+      next-react:
+        patterns:
+          - next
+          - react
+          - react-dom
+          - '@types/react'
+          - '@types/react-dom'
+          - eslint-config-next
+      dev-tooling:
+        patterns:
+          - '@playwright/*'
+          - agent-browser
+          - vitest
+          - typescript
+          - eslint
+    ignore:
+      # eslint-config-next@16 vendors eslint-plugin-react, which is peer-capped
+      # at eslint ^9.7 — moving to 10 breaks linting entirely.
+      - dependency-name: eslint
+        versions: ['>=10']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

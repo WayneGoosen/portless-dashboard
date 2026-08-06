@@ -1,0 +1,36 @@
+name: Feature request
+description: Suggest an addition or improvement
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing, note two things that are **deliberately out of scope**:
+
+        - Stopping dev servers, or starting/stopping the portless proxy, from the UI —
+          a browser tab should not be able to kill your work.
+        - Writing `/etc/hosts` — the dashboard runs as your user and cannot; drift is
+          surfaced as a command instead.
+
+        Proposals to change those are welcome, but please argue the case explicitly.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the situation you hit, rather than the solution you have in mind.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Including whether the portless CLI already covers this.

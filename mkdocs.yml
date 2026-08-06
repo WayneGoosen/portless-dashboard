@@ -1,0 +1,77 @@
+site_name: portless dashboard
+site_description: A live dashboard for every URL configured with portless — health, latency, titles and process detail, updating as routes appear and disappear.
+site_url: https://waynegoosen.github.io/portless-dashboard/
+repo_name: WayneGoosen/portless-dashboard
+repo_url: https://github.com/WayneGoosen/portless-dashboard
+edit_uri: edit/main/docs/
+copyright: Released under the MIT License.
+
+theme:
+  name: material
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    # Light / dark toggle
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: black
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - content.action.edit
+    - search.highlight
+    - search.suggest
+    - toc.follow
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.details
+  # Lets site pages include the root markdown files verbatim, so CONTRIBUTING,
+  # SECURITY, CHANGELOG and the licence stay authoritative at the repo root
+  # (GitHub wires those paths into its own UI) without being duplicated here.
+  - pymdownx.snippets:
+      base_path: ['.']
+      check_paths: true
+
+plugins:
+  - search
+
+# Build tooling is not a documentation page.
+exclude_docs: |
+  requirements.txt
+
+nav:
+  - Home: index.md
+  - Install: install.md
+  - How it works: how-it-works.md
+  - Security: security.md
+  - Notes:
+      - Engineering notes: engineering-notes.md
+      - agent-browser vs Playwright: agent-browser-vs-playwright.md
+  - Contributing: contributing.md
+  - Changelog: changelog.md

@@ -1,0 +1,73 @@
+{
+  "name": "portless-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A live dashboard for every URL configured with portless — health, latency, titles and process detail, updating as routes appear and disappear.",
+  "license": "MIT",
+  "author": "Wayne Goosen",
+  "homepage": "https://waynegoosen.github.io/portless-dashboard/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WayneGoosen/portless-dashboard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/WayneGoosen/portless-dashboard/issues"
+  },
+  "keywords": [
+    "portless",
+    "dashboard",
+    "localhost",
+    "developer-tools",
+    "nextjs",
+    "local-development"
+  ],
+  "type": "module",
+  "portless": "dashboard",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "setup:browser": "agent-browser install",
+    "service": "node scripts/service.mjs",
+    "service:install": "node scripts/service.mjs install",
+    "service:uninstall": "node scripts/service.mjs uninstall",
+    "service:status": "node scripts/service.mjs status",
+    "service:logs": "node scripts/service.mjs logs"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "geist": "^1.3.1",
+    "lucide-react": "^0.454.0",
+    "motion": "^12.0.0",
+    "next": "16.3.0",
+    "portless": "^0.13.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "tailwind-merge": "^2.5.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^24.13.3",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "agent-browser": "^0.33.2",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.3.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.8"
+  },
+  "overrides": {
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4"
+  }
+}
